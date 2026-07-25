@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atharv Bansal — CSE (AI & ML) Portfolio</title>
+  <meta name="description" content="Portfolio of Atharv Bansal, first-year B.Tech CSE (AI & ML) student at JIIT Noida. 4 completed projects spanning Python, MySQL, vanilla JS — from a bank management system with bcrypt auth to an ML-based weather dashboard.">
+  <meta name="keywords" content="Atharv Bansal, Portfolio, JIIT Noida, CSE-AIML, B.Tech, Python, Web Development, Machine Learning">
+  <meta name="author" content="Atharv Bansal">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Atharv Bansal — CSE (AI & ML) Portfolio">
+  <meta property="og:description" content="First-year B.Tech CSE (AI & ML) student at JIIT Noida. 4 completed projects spanning Python, MySQL, vanilla JS — from a bank management system with bcrypt auth to an ML-based weather dashboard.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Inter (UI) + JetBrains Mono (code/terminal) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══ DUAL-LAYER ANIMATED BACKGROUND ═══
+       Layer 1: Neural network (thin precise lines connecting nodes)
+       Layer 2: Floating ember particles (soft glow dots drifting upward)
+       Both rendered on separate canvases for visual separation -->
+  <canvas id="neural-canvas" aria-hidden="true"></canvas>
+  <canvas id="ember-canvas" aria-hidden="true"></canvas>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════════════
+       HEADER / NAVIGATION
+       ═══════════════════════════════════════════════════ -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      <a href="#hero" class="nav-logo" aria-label="Home">
+        <span class="logo-bracket">{</span> AB <span class="logo-bracket">}</span>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#education" class="nav-link">Education</a></li>
+          <li><a href="#achievements" class="nav-link">Achievements</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme" title="Switch Theme">
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ═══════════════════════════════════════════════════
+         1. HERO — asymmetric two-column
+         ═══════════════════════════════════════════════════ -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-left reveal">
+          <div class="hero-status-line">
+            <span class="status-dot"></span>
+            <span>First-year B.Tech · JIIT Noida · Batch 2026–2030</span>
+          </div>
+
+          <h1 class="hero-name">Atharv<br><span class="hero-name-accent">Bansal</span></h1>
+
+          <p class="hero-tagline">
+            CSE (AI &amp; ML) undergrad who writes Python that talks to MySQL,
+            JavaScript that draws weather forecasts, and ships complete
+            projects — 4 built and deployed in my first semester.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn btn-primary">
+              <span>View Projects</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+          </div>
+
+          <div class="hero-socials">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="GitHub" title="GitHub">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              <span>GitHub</span>
+            </a>
+            <a href="https://linkedin.com/in/atharv-bansal" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn" title="LinkedIn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="mailto:atharvbansal008@gmail.com" class="social-pill" aria-label="Email" title="Email">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              <span>Email</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: terminal "today.log" card -->
+        <div class="hero-right reveal">
+          <div class="glass-panel hero-terminal">
+            <div class="terminal-bar">
+              <span class="terminal-dot dot-red"></span>
+              <span class="terminal-dot dot-yellow"></span>
+              <span class="terminal-dot dot-green"></span>
+              <span class="terminal-title">atharv@jiit:~</span>
+            </div>
+            <div class="terminal-body">
+              <div class="term-line"><span class="term-prompt">$</span> <span class="term-cmd">cat today.log</span></div>
+              <div class="term-line term-output">[07:30] Woke up. Opened VS Code before breakfast.</div>
+              <div class="term-line term-output">[09:15] Lecture: Programming in C — pointer arithmetic.</div>
+              <div class="term-line term-output">[14:00] Refactored Bank System auth to bcrypt.</div>
+              <div class="term-line term-output">[16:30] Finished sorting visualizer speed controls.</div>
+              <div class="term-line term-output">[21:00] Added rain-probability model to Weather app.</div>
+              <div class="term-line"><span class="term-prompt">$</span> <span class="term-cursor">█</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════
+         2. ABOUT / QUICK FACTS — Bento Grid
+         ═══════════════════════════════════════════════════ -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">01 — About</span>
+          <h2 class="section-title">Quick Facts &amp; Background</h2>
+        </div>
+
+        <div class="about-layout">
+          <!-- Top: Full-width Narrative Panel -->
+          <div class="glass-panel about-narrative reveal" id="about-narrative">
+            <h3>Building Foundations, Not Buzzwords</h3>
+            <p>
+              I'm a first-year Computer Science &amp; Engineering student at <strong>JIIT Noida</strong>, specializing in AI &amp; ML. Rather than chasing frameworks I can't yet justify, I'm focused on writing clean Python, understanding how data structures actually work, and building complete projects from scratch.
+            </p>
+            <p>
+              I've shipped 4 projects in my first semester: a bank management system with bcrypt hashing and session timeouts, a weather dashboard with a simplified ML precipitation model, an expense tracker with SVG charts, and an algorithmic sorting visualizer. Each one taught me something different about real-world software.
+            </p>
+          </div>
+
+          <!-- Bottom: 4 Equal Stat Boxes -->
+          <div class="about-stats-grid">
+            <div class="glass-panel stat-box reveal">
+              <div class="stat-number">1<span class="stat-suffix">st</span></div>
+              <div class="stat-label">Year B.Tech</div>
+              <div class="stat-sub">CSE (AI &amp; ML)</div>
+            </div>
+
+            <div class="glass-panel stat-box reveal">
+              <div class="stat-number accent-rust">1<span class="stat-suffix">st</span></div>
+              <div class="stat-label">Semester</div>
+              <div class="stat-sub">All projects shipped</div>
+            </div>
+
+            <div class="glass-panel stat-box reveal">
+              <div class="stat-number">4</div>
+              <div class="stat-label">Projects Built</div>
+              <div class="stat-sub">Python · JS · MySQL</div>
+            </div>
+
+            <div class="glass-panel stat-box reveal">
+              <div class="stat-number">3</div>
+              <div class="stat-label">Languages</div>
+              <div class="stat-sub">Python · C · JavaScript</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════
+         3. SKILLS — Bento boxes with fill bars
+         ═══════════════════════════════════════════════════ -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">02 — Skills</span>
+          <h2 class="section-title">Technical Toolkit</h2>
+        </div>
+
+        <div class="bento-grid skills-bento">
+          <!-- Languages — wide -->
+          <div class="glass-panel bento-wide reveal">
+            <div class="skill-category-head">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              <h3>Languages</h3>
+            </div>
+            <div class="skill-bar-list">
+              <div class="skill-bar-item">
+                <div class="skill-bar-info"><span>Python</span><span class="skill-level">Proficient</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-info"><span>HTML5 &amp; CSS3</span><span class="skill-level">Proficient</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-width="70"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-info"><span>JavaScript (ES6)</span><span class="skill-level">Intermediate</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-width="55"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-info"><span>SQL (MySQL)</span><span class="skill-level">Intermediate</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-width="50"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tools — square -->
+          <div class="glass-panel bento-square reveal">
+            <div class="skill-category-head">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+              <h3>Tools</h3>
+            </div>
+            <div class="skill-bar-list">
+              <div class="skill-bar-item">
+                <div class="skill-bar-info"><span>Git / GitHub</span><span class="skill-level">Proficient</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-width="70"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-info"><span>VS Code</span><span class="skill-level">Proficient</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-info"><span>MySQL Workbench</span><span class="skill-level">Learning</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-width="40"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Currently Learning — tall -->
+          <div class="glass-panel bento-tall learning-panel reveal">
+            <div class="skill-category-head">
+              <div class="pulse-ring"></div>
+              <h3>Currently Learning</h3>
+            </div>
+            <div class="learning-list">
+              <div class="learning-item">
+                <span class="learning-dot"></span>
+                <div>
+                  <strong>C Programming</strong>
+                  <span class="learning-note">Pointers, memory management</span>
+                </div>
+              </div>
+              <div class="learning-item">
+                <span class="learning-dot"></span>
+                <div>
+                  <strong>Data Structures &amp; Algorithms</strong>
+                  <span class="learning-note">Arrays, linked lists, sorting</span>
+                </div>
+              </div>
+              <div class="learning-item">
+                <span class="learning-dot"></span>
+                <div>
+                  <strong>Web Development</strong>
+                  <span class="learning-note">DOM manipulation, responsive design</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════
+         3. FEATURED PROJECTS
+         ═══════════════════════════════════════════════════ -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">03 — Projects</span>
+          <h2 class="section-title">Featured Work</h2>
+        </div>
+
+        <!-- FLAGSHIP: Bank Management System -->
+        <article class="glass-panel project-flagship reveal" id="project-bank">
+          <div class="flagship-badge">★ Flagship Project</div>
+          <div class="project-flagship-grid">
+            <div class="project-flagship-info">
+              <h3 class="project-title">Bank Management System</h3>
+              <p class="project-stack">Python · MySQL · bcrypt · CLI</p>
+              <p class="project-desc">
+                A terminal-based banking application with <strong>bcrypt password hashing</strong>, simulated two-factor verification via OTP, automatic session timeout after inactivity, and full transaction history with timestamps.
+              </p>
+
+              <div class="project-links-row">
+                <a href="https://github.com/atharvbansal/bank-management-system" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                  <span>Source Code</span>
+                </a>
+              </div>
+            </div>
+            <div class="project-flagship-visual">
+              <div class="mock-terminal-mini">
+                <div class="mock-term-bar">
+                  <span class="terminal-dot dot-red"></span>
+                  <span class="terminal-dot dot-yellow"></span>
+                  <span class="terminal-dot dot-green"></span>
+                </div>
+                <div class="mock-term-body">
+                  <div><span class="t-accent">bank_sys</span> <span class="t-dim">»</span> Login</div>
+                  <div class="t-dim">Enter User ID: <span class="t-white">ATH2026</span></div>
+                  <div class="t-dim">Password: <span class="t-white">••••••••</span></div>
+                  <div class="t-dim">OTP sent to ****@gmail.com</div>
+                  <div class="t-dim">Enter OTP: <span class="t-white">4829</span></div>
+                  <div><span class="t-success">✓</span> Authenticated. Welcome, Atharv.</div>
+                  <div class="t-dim">────────────────────────</div>
+                  <div>Balance: <span class="t-amber">₹24,500.00</span></div>
+                  <div>Last txn: <span class="t-rust">+₹5,000</span> (07/20)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Other 3 projects -->
+        <div class="projects-grid">
+          <article class="glass-panel project-card reveal" id="project-weather">
+            <div class="project-card-visual weather-visual">
+              <div class="mini-weather">
+                <div class="weather-icon-big">☁️</div>
+                <div class="weather-temp">24°C</div>
+                <div class="weather-city">Noida</div>
+                <div class="weather-chip">ML Rain: 12%</div>
+              </div>
+            </div>
+            <div class="project-card-info">
+              <h3>AI Weather &amp; Climate Insights</h3>
+              <p class="project-stack">HTML · CSS · Vanilla JS · OpenWeather API</p>
+              <p>Responsive weather dashboard with real-time metrics, 5-day forecast, and a simplified ML-based precipitation probability model.</p>
+              <a href="https://github.com/atharvbansal/weather-insights-app" target="_blank" rel="noopener noreferrer" class="project-link-inline">View Code →</a>
+            </div>
+          </article>
+
+          <article class="glass-panel project-card reveal" id="project-expense">
+            <div class="project-card-visual expense-visual">
+              <div class="mini-expense">
+                <div class="expense-bars">
+                  <div class="exp-bar" style="height:55%"></div>
+                  <div class="exp-bar active" style="height:80%"></div>
+                  <div class="exp-bar" style="height:40%"></div>
+                  <div class="exp-bar" style="height:65%"></div>
+                </div>
+                <div class="expense-balance">₹14,250</div>
+              </div>
+            </div>
+            <div class="project-card-info">
+              <h3>Smart Expense &amp; Budget Tracker</h3>
+              <p class="project-stack">JavaScript ES6 · LocalStorage · SVG Charts</p>
+              <p>Expense manager with dynamic category filtering, real-time balance computation, and interactive SVG spending charts.</p>
+              <a href="https://github.com/atharvbansal/smart-expense-tracker" target="_blank" rel="noopener noreferrer" class="project-link-inline">View Code →</a>
+            </div>
+          </article>
+
+          <article class="glass-panel project-card reveal" id="project-sort">
+            <div class="project-card-visual sort-visual">
+              <div class="mini-sort">
+                <div class="sort-bars-mini">
+                  <div class="s-bar" style="height:30%"></div>
+                  <div class="s-bar comparing" style="height:75%"></div>
+                  <div class="s-bar comparing" style="height:50%"></div>
+                  <div class="s-bar" style="height:90%"></div>
+                  <div class="s-bar" style="height:40%"></div>
+                  <div class="s-bar" style="height:65%"></div>
+                </div>
+                <div class="sort-label">Bubble Sort — Swapping</div>
+              </div>
+            </div>
+            <div class="project-card-info">
+              <h3>Algorithmic Sorting Visualizer</h3>
+              <p class="project-stack">JavaScript · CSS Animations · Async/Await</p>
+              <p>Interactive step-by-step visualization of Bubble, Selection, and Insertion sort with adjustable speed controls.</p>
+              <a href="https://github.com/atharvbansal/sorting-algorithm-visualizer" target="_blank" rel="noopener noreferrer" class="project-link-inline">View Code →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════
+         4. EDUCATION
+         ═══════════════════════════════════════════════════ -->
+    <section id="education" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">04 — Education</span>
+          <h2 class="section-title">Academic Background</h2>
+        </div>
+
+        <div class="education-stack">
+          <div class="glass-panel edu-card reveal">
+            <div class="edu-icon-wrap">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+            </div>
+            <div class="edu-body">
+              <div class="edu-top-row">
+                <div>
+                  <h3>B.Tech in Computer Science &amp; Engineering</h3>
+                  <h4>Jaypee Institute of Information Technology (JIIT), Noida</h4>
+                </div>
+                <span class="edu-year">2026 – 2030</span>
+              </div>
+              <p><strong>Specialization:</strong> Artificial Intelligence &amp; Machine Learning</p>
+              <p><strong>Current Standing:</strong> First Year (Semester 1)</p>
+              <div class="edu-coursework">
+                <span>Programming in C</span>
+                <span>Python Fundamentals</span>
+                <span>Calculus &amp; Linear Algebra</span>
+                <span>Discrete Mathematics</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-panel edu-card reveal">
+            <div class="edu-icon-wrap edu-icon-secondary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            </div>
+            <div class="edu-body">
+              <div class="edu-top-row">
+                <div>
+                  <h3>Senior Secondary (Class XII, CBSE)</h3>
+                  <h4>DAV Centenary Public School, Chander Nagar, Ghaziabad, UP</h4>
+                </div>
+                <span class="edu-year">Completed 2025</span>
+              </div>
+              <p>Science Stream — PCM + Computer Science. Graduated with focus in Physics, Mathematics, and Computer Science with Python.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════
+         5. ACHIEVEMENTS
+         ═══════════════════════════════════════════════════ -->
+    <section id="achievements" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">05 — Achievements</span>
+          <h2 class="section-title">Milestones</h2>
+        </div>
+
+        <div class="achievements-row">
+          <div class="glass-panel achievement-item reveal">
+            <div class="achievement-icon">📜</div>
+            <h3>Python Fundamentals Certificate</h3>
+            <span class="achievement-source">Coursera — Guided Learning</span>
+            <p>Completed structured Python programming coursework covering data structures, functions, file I/O, and scripting fundamentals.</p>
+          </div>
+
+          <div class="glass-panel achievement-item reveal">
+            <div class="achievement-icon">🛠️</div>
+            <h3>4 Projects Shipped in Semester 1</h3>
+            <span class="achievement-source">Self-initiated — GitHub</span>
+            <p>Built and deployed four functional projects (Python CLI + 3 web apps) within the first semester, each solving a distinct problem domain.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════
+         6. CONTACT
+         ═══════════════════════════════════════════════════ -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">06 — Contact</span>
+          <h2 class="section-title">Get In Touch</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="glass-panel contact-info reveal">
+            <h3>Open to opportunities</h3>
+            <p>Looking for internships, open-source collaborations, and mentorship from working engineers. I respond to every message.</p>
+
+            <div class="contact-methods">
+              <a href="mailto:atharvbansal008@gmail.com" class="contact-method">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <div><span class="method-label">Email</span><span class="method-value">atharvbansal008@gmail.com</span></div>
+              </a>
+              <div class="contact-method">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <div><span class="method-label">Location</span><span class="method-value">JIIT Noida, Uttar Pradesh, India</span></div>
+              </div>
+              <a href="https://linkedin.com/in/atharv-bansal" target="_blank" rel="noopener noreferrer" class="contact-method">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                <div><span class="method-label">LinkedIn</span><span class="method-value">linkedin.com/in/atharv-bansal</span></div>
+              </a>
+            </div>
+          </div>
+
+          <div class="glass-panel contact-form-wrap reveal">
+            <!-- NOTE: Connect to Formspree (https://formspree.io) or EmailJS for delivery -->
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-group">
+                <label for="user-name">Name</label>
+                <input type="text" id="user-name" name="name" placeholder="Your full name" required autocomplete="name">
+                <span class="error-msg" id="name-error">Please enter your name</span>
+              </div>
+              <div class="form-group">
+                <label for="user-email">Email</label>
+                <input type="email" id="user-email" name="email" placeholder="you@example.com" required autocomplete="email">
+                <span class="error-msg" id="email-error">Please enter a valid email</span>
+              </div>
+              <div class="form-group">
+                <label for="user-subject">Subject</label>
+                <input type="text" id="user-subject" name="subject" placeholder="What's this about?" required>
+                <span class="error-msg" id="subject-error">Please enter a subject</span>
+              </div>
+              <div class="form-group">
+                <label for="user-message">Message</label>
+                <textarea id="user-message" name="message" rows="4" placeholder="Write your message…" required></textarea>
+                <span class="error-msg" id="message-error">Please write a message</span>
+              </div>
+              <button type="submit" id="submit-btn" class="btn btn-primary form-submit-btn">
+                <span>Send Message</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              </button>
+              <p class="form-note">* Frontend validation only. Connect to <a href="https://formspree.io" target="_blank" rel="noopener noreferrer">Formspree</a> or <a href="https://www.emailjs.com" target="_blank" rel="noopener noreferrer">EmailJS</a> for delivery.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-logo"><span class="logo-bracket">{</span> AB <span class="logo-bracket">}</span></span>
+        <p>Built with HTML, CSS &amp; vanilla JS. No frameworks, no shortcuts.</p>
+      </div>
+      <div class="footer-right">
+        <p>&copy; 2026 Atharv Bansal</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="back-to-top" class="back-to-top-btn" aria-label="Back to top" title="Back to Top">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+  </button>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
